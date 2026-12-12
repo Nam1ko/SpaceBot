@@ -2,10 +2,10 @@ import logging
 from html import unescape
 from bs4 import BeautifulSoup
 
-from telegram.ext import Application, CommandHandler
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, CallbackQueryHandler
 
 from config import TELEGRAM_BOT_TOKEN
-from presentation.handlers import start, help_command, daily_image, mars
+from presentation.handlers import start, help_command, daily_image, mars, planet, easter_egg, settings, settings_callback
 
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -34,6 +34,13 @@ def main():
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(CommandHandler("dailyimage", daily_image))
     application.add_handler(CommandHandler("mars", mars))
+    application.add_handler(CommandHandler("planet", planet))
+    application.add_handler(CommandHandler("settings", settings))
+    application.add_handler(CallbackQueryHandler(settings_callback))
+
+    application.add_handler(
+        MessageHandler(filters.TEXT & ~filters.COMMAND, easter_egg)
+    )
 
     print("Бот запущен")
 
