@@ -1,4 +1,5 @@
 from domain.planets import PLANETS
+from domain.translations import TRANSLATIONS
 
 
 RUSSIAN_NAMES = {
@@ -17,16 +18,19 @@ def get_planet(name):
     name = name.lower().strip()
     name = RUSSIAN_NAMES.get(name, name)
 
-    planet = PLANETS.get(name)
-
-    if not planet:
+    if name not in PLANETS:
         return None
 
-    return planet
+    return {
+        "key": name,
+        **PLANETS[name]
+    }
 
 
-def get_planet_list():
+def get_planet_list(language="ru"):
+    translations = TRANSLATIONS.get(language, TRANSLATIONS["ru"])
+
     return [
-        planet["name"]
-        for planet in PLANETS.values()
+        translations["planet_names"][key]
+        for key in PLANETS
     ]

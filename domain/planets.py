@@ -1,74 +1,58 @@
 PLANETS = {
     "mercury": {
-        "name": "Меркурий",
-        "description": "Самая близкая к Солнцу и самая маленькая планета.",
-        "distance": "57,9 млн км",
-        "radius": "2 440 км",
-        "day": "58,6 земных суток",
-        "year": "88 земных суток",
-        "moons": "0"
+        "distance": [("57.9", "million_km")],
+        "radius": [("2440", "km")],
+        "day": [("58.6", "earth_days")],
+        "year": [("88", "earth_days")],
+        "moons": 0
     },
     "venus": {
-        "name": "Венера",
-        "description": "Самая горячая планета Солнечной системы.",
-        "distance": "108,2 млн км",
-        "radius": "6 052 км",
-        "day": "243 земных суток",
-        "year": "225 земных суток",
-        "moons": "0"
+        "distance": [("108.2", "million_km")],
+        "radius": [("6052", "km")],
+        "day": [("243", "earth_days")],
+        "year": [("225", "earth_days")],
+        "moons": 0
     },
     "earth": {
-        "name": "Земля",
-        "description": "Единственная известная планета с жизнью.",
-        "distance": "149,6 млн км",
-        "radius": "6 371 км",
-        "day": "24 часа",
-        "year": "365,25 суток",
-        "moons": "1"
+        "distance": [("149.6", "million_km")],
+        "radius": [("6371", "km")],
+        "day": [("24", "hours")],
+        "year": [("365.25", "days")],
+        "moons": 1
     },
     "mars": {
-        "name": "Марс",
-        "description": "Красная планета, на которой находятся крупнейшие вулканы Солнечной системы.",
-        "distance": "227,9 млн км",
-        "radius": "3 390 км",
-        "day": "24 часа 37 минут",
-        "year": "687 земных суток",
-        "moons": "2"
+        "distance": [("227.9", "million_km")],
+        "radius": [("3390", "km")],
+        "day": [("24", "hours"), ("37", "minutes")],
+        "year": [("687", "earth_days")],
+        "moons": 2
     },
     "jupiter": {
-        "name": "Юпитер",
-        "description": "Самая большая планета Солнечной системы.",
-        "distance": "778,6 млн км",
-        "radius": "69 911 км",
-        "day": "9 часов 56 минут",
-        "year": "11,86 земных лет",
-        "moons": "95"
+        "distance": [("778.6", "million_km")],
+        "radius": [("69911", "km")],
+        "day": [("9", "hours"), ("56", "minutes")],
+        "year": [("11.86", "earth_years")],
+        "moons": 95
     },
     "saturn": {
-        "name": "Сатурн",
-        "description": "Газовый гигант, известный своей системой колец.",
-        "distance": "1,43 млрд км",
-        "radius": "58 232 км",
-        "day": "10 часов 42 минуты",
-        "year": "29,45 земных лет",
-        "moons": "274"
+        "distance": [("1.43", "billion_km")],
+        "radius": [("58232", "km")],
+        "day": [("10", "hours"), ("42", "minutes")],
+        "year": [("29.45", "earth_years")],
+        "moons": 274
     },
     "uranus": {
-        "name": "Уран",
-        "description": "Ледяной гигант, вращающийся практически на боку.",
-        "distance": "2,87 млрд км",
-        "radius": "25 362 км",
-        "day": "17 часов 14 минут",
-        "year": "84 земных года",
-        "moons": "29"
+        "distance": [("2.87", "billion_km")],
+        "radius": [("25362", "km")],
+        "day": [("17", "hours"), ("14", "minutes")],
+        "year": [("84", "earth_years")],
+        "moons": 29
     },
     "neptune": {
-        "name": "Нептун",
-        "description": "Самая далёкая от Солнца планета.",
-        "distance": "4,50 млрд км",
-        "radius": "24 622 км",
-        "day": "16 часов 6 минут",
-        "year": "164,8 земных лет",
-        "moons": "16"
+        "distance": [("4.50", "billion_km")],
+        "radius": [("24622", "km")],
+        "day": [("16", "hours"), ("6", "minutes")],
+        "year": [("164.8", "earth_years")],
+        "moons": 16
     }
 }

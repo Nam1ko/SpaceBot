@@ -175,34 +175,53 @@ async def mars(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def planet(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
+    settings = bot_service.get_user_settings(user_id)
+    language = settings.language
+
+    translations = TRANSLATIONS.get(language, TRANSLATIONS["ru"])
 
     if not context.args:
-        planets = get_planet_list()
+        planets = get_planet_list(language)
 
         await update.message.reply_text(
-            f"{get_text(user_id, 'planet_list')}\n\n"
+            f"{translations['planet_list']}\n\n"
             + "\n".join(planets)
-            + f"\n\n{get_text(user_id, 'planet_hint')}"
+            + f"\n\n{translations['planet_hint']}"
         )
         return
 
-    name = context.args[0].lower()
-    data = get_planet(name)
+    data = get_planet(context.args[0])
 
     if not data:
         await update.message.reply_text(
-            get_text(user_id, "planet_not_found")
+            translations["planet_not_found"]
         )
         return
 
+    key = data["key"]
+    units = translations["planet_units"]
+
+    def format_values(values):
+        result = []
+
+        for value, unit in values:
+            number = value
+            if language == "ru":
+                number = number.replace(".", ",")
+            if unit == "km":
+                number = f"{int(value):,}"
+                number = number.replace(",", " " if language == "ru" else ",")
+            result.append(f"{number} {units[unit]}")
+        return " ".join(result)
+
     message = (
-        f"{data['name']}\n\n"
-        f"{data['description']}\n\n"
-        f"{get_text(user_id, 'distance')}: {data['distance']}\n"
-        f"{get_text(user_id, 'radius')}: {data['radius']}\n"
-        f"{get_text(user_id, 'day')}: {data['day']}\n"
-        f"{get_text(user_id, 'year')}: {data['year']}\n"
-        f"{get_text(user_id, 'moons')}: {data['moons']}"
+        f"{translations['planet_names'][key]}\n\n"
+        f"{translations['planet_descriptions'][key]}\n\n"
+        f"{translations['distance']}: {format_values(data['distance'])}\n"
+        f"{translations['radius']}: {format_values(data['radius'])}\n"
+        f"{translations['day']}: {format_values(data['day'])}\n"
+        f"{translations['year']}: {format_values(data['year'])}\n"
+        f"{translations['moons']}: {data['moons']}"
     )
 
     await update.message.reply_text(message)

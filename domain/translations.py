@@ -48,6 +48,36 @@ TRANSLATIONS = {
         "btn_opportunity": "Opportunity",
         "btn_spirit": "Spirit",
         "btn_back": "Назад",
+        "planet_units": {
+            "million_km": "млн км",
+            "billion_km": "млрд км",
+            "km": "км",
+            "earth_days": "земных суток",
+            "days": "суток",
+            "hours": "ч",
+            "minutes": "мин",
+            "earth_years": "земных лет"
+        },
+        "planet_names": {
+            "mercury": "Меркурий",
+            "venus": "Венера",
+            "earth": "Земля",
+            "mars": "Марс",
+            "jupiter": "Юпитер",
+            "saturn": "Сатурн",
+            "uranus": "Уран",
+            "neptune": "Нептун"
+        },
+        "planet_descriptions": {
+            "mercury": "Самая близкая к Солнцу и самая маленькая планета.",
+            "venus": "Самая горячая планета Солнечной системы.",
+            "earth": "Единственная известная планета с жизнью.",
+            "mars": "Красная планета, на которой находятся крупнейшие вулканы Солнечной системы.",
+            "jupiter": "Самая большая планета Солнечной системы.",
+            "saturn": "Газовый гигант, известный своей системой колец.",
+            "uranus": "Ледяной гигант, вращающийся практически на боку.",
+            "neptune": "Самая далёкая от Солнца планета."
+        },
     },
 
     "en": {
@@ -99,5 +129,35 @@ TRANSLATIONS = {
         "btn_opportunity": "Opportunity",
         "btn_spirit": "Spirit",
         "btn_back": "Back",
+        "planet_units": {
+            "million_km": "million km",
+            "billion_km": "billion km",
+            "km": "km",
+            "earth_days": "Earth days",
+            "days": "days",
+            "hours": "h",
+            "minutes": "min",
+            "earth_years": "Earth years"
+        },
+        "planet_names": {
+            "mercury": "Mercury",
+            "venus": "Venus",
+            "earth": "Earth",
+            "mars": "Mars",
+            "jupiter": "Jupiter",
+            "saturn": "Saturn",
+            "uranus": "Uranus",
+            "neptune": "Neptune"
+        },
+        "planet_descriptions": {
+            "mercury": "The closest planet to the Sun and the smallest planet.",
+            "venus": "The hottest planet in the Solar System.",
+            "earth": "The only known planet to support life.",
+            "mars": "The Red Planet, home to the largest volcanoes in the Solar System.",
+            "jupiter": "The largest planet in the Solar System.",
+            "saturn": "A gas giant famous for its system of rings.",
+            "uranus": "An ice giant that rotates almost on its side.",
+            "neptune": "The farthest planet from the Sun."
+        },
     }
 }
